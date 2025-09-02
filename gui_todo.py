@@ -5,9 +5,12 @@ import modules.functions as mf
 label = fs.Text("Type in to-do")
 input_box = fs.InputText(tooltip="Enter to-do", key="todo")
 add_button = fs.Button("Add")
+list_box = fs.Listbox(values=mf.get_todos(),key='todos',enable_events=True,size=(55,10))
+edit_button = fs.Button("Edit")
+
 
 window = fs.Window('My ToDo App.',
-                   layout=[[label,input_box, add_button]],
+                   layout=[[label,input_box, add_button],[list_box,edit_button]],
                    font=("Helvetica",16))
 
 while True:
@@ -21,6 +24,20 @@ while True:
             new_todo = values['todo'] + '\n'
             todos.append(new_todo)
             mf.set_todos(todos)
+            window['todos'].update(todos)
+        case "Edit":
+            todo_to_edit = values['todos'][0]
+            new_todo = values['todo']
+
+
+            todos = mf.get_todos()
+            index = todos.index(todo_to_edit)
+            todos[index] = new_todo + '\n'
+            mf.set_todos(todos)
+            window['todos'].update(todos)
+        case 'todos':
+            window['todo'].update(value=values['todos'][0])
+
         case fs.WINDOW_CLOSED:
             break
 
