@@ -8,9 +8,10 @@ add_button = fs.Button("Add")
 list_box = fs.Listbox(values=mf.get_todos(),key='todos',enable_events=True,size=(55,10))
 edit_button = fs.Button("Edit")
 
+layout = [[label,input_box, add_button],[list_box,edit_button]]
 
 window = fs.Window('My ToDo App.',
-                   layout=[[label,input_box, add_button],[list_box,edit_button]],
+                   layout=layout,
                    font=("Helvetica",16))
 
 while True:
