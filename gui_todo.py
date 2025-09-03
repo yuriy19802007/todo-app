@@ -1,16 +1,20 @@
 import FreeSimpleGUI as fs
 import modules.functions as mf
+import time
 
-
+fs.theme('DarkPurple4')
 label = fs.Text("Type in to-do")
+clock = fs.Text("",key='clock')
 input_box = fs.InputText(tooltip="Enter to-do", key="todo")
-add_button = fs.Button("Add")
+add_button = fs.Button(image_source='pics/add.png', size=2, mouseover_colors='LightBlue2',
+                       tooltip='Add todo',key='Add')
 list_box = fs.Listbox(values=mf.get_todos(),key='todos',enable_events=True,size=(55,10))
 edit_button = fs.Button("Edit")
 complete_button = fs.Button("Complete")
 exit_button = fs.Button("Exit")
 
-layout = [[label,input_box, add_button],
+layout = [[clock],
+          [label,input_box, add_button],
           [list_box,edit_button, complete_button],
           [exit_button]]
 
@@ -19,46 +23,53 @@ window = fs.Window('My ToDo App.',
                    font=("Helvetica",16))
 
 while True:
-    event, values = window.read()
-    print(event)
-    print(values)
+    event, values = window.read(timeout=200)
 
+    window['clock'].update(value=time.strftime("%b %Y %d %H:%M:%S"))
     match event:
         case "Add":
-            todos = mf.get_todos()
-            new_todo = values['todo'] + '\n'
-            todos.append(new_todo)
-            mf.set_todos(todos)
-            window['todos'].update(todos)
-            window['todo'].update("")
+            try:
+                todos = mf.get_todos()
+                new_todo = values['todo'] + '\n'
+                todos.append(new_todo)
+                mf.set_todos(todos)
+                window['todos'].update(todos)
+                window['todo'].update("")
+            except IndexError:
+                fs.popup("Enter the item first")
         case "Edit":
-            todo_to_edit = values['todos'][0]
-            new_todo = values['todo']
+            try:
+                todo_to_edit = values['todos'][0]
+                new_todo = values['todo']
 
 
-            todos = mf.get_todos()
-            index = todos.index(todo_to_edit)
-            todos[index] = new_todo + '\n'
-            mf.set_todos(todos)
-            window['todos'].update(todos)
+                todos = mf.get_todos()
+                index = todos.index(todo_to_edit)
+                todos[index] = new_todo + '\n'
+                mf.set_todos(todos)
+                window['todos'].update(todos)
+            except IndexError:
+                fs.popup("Choose the item to Edit")
         case "Complete":
-            print(event)
-            print(values)
-            todo_to_complete = values['todos'][0]
+            try:
+                print(event)
+                print(values)
+                todo_to_complete = values['todos'][0]
 
-            todos = mf.get_todos()
-            index = todos.index((todo_to_complete))
-            todos.pop(index)
+                todos = mf.get_todos()
+                index = todos.index(todo_to_complete)
+                todos.pop(index)
 
-            mf.set_todos(todos)
+                mf.set_todos(todos)
 
-            window['todos'].update(values=todos)
-            window['todo'].update(value='')
+                window['todos'].update(values=todos)
+                window['todo'].update(value='')
+            except IndexError:
+                fs.popup("Choose the Item to Complete")
         case 'Exit':
             break
         case 'todos':
             window['todo'].update(value=values['todos'][0])
-
         case fs.WINDOW_CLOSED:
             break
 
