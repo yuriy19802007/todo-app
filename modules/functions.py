@@ -9,4 +9,4 @@ def get_todos(file_path=FILE_PATH):
 def set_todos(todos_arg, file_path=FILE_PATH):
     """ Write the list of to-do in the text file"""
     with open(file_path, 'w') as file:
-        file.writelines(todos_arg)
+        file.writelines(todos_arg )
