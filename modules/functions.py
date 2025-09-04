@@ -1,4 +1,4 @@
-FILE_PATH = "files/todos.txt"
+FILE_PATH = "todos.txt"
 
 def get_todos(file_path=FILE_PATH):
     """ Read text from file and return the list of to-do"""

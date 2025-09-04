@@ -1,12 +1,17 @@
 import FreeSimpleGUI as fs
 import modules.functions as mf
 import time
+import os
+
+if not os.path.exists('todos.txt'):
+    with open('todos.txt','w') as file:
+        pass
 
 fs.theme('DarkPurple4')
 label = fs.Text("Type in to-do")
 clock = fs.Text("",key='clock')
 input_box = fs.InputText(tooltip="Enter to-do", key="todo")
-add_button = fs.Button(image_source='pics/add.png', size=2, mouseover_colors='LightBlue2',
+add_button = fs.Button('Add', mouseover_colors='LightBlue2',
                        tooltip='Add todo',key='Add')
 list_box = fs.Listbox(values=mf.get_todos(),key='todos',enable_events=True,size=(55,10))
 edit_button = fs.Button("Edit")
@@ -24,6 +29,9 @@ window = fs.Window('My ToDo App.',
 
 while True:
     event, values = window.read(timeout=200)
+
+    if event in (fs.WINDOW_CLOSED, 'Exit'):
+        break
 
     window['clock'].update(value=time.strftime("%b %Y %d %H:%M:%S"))
     match event:
@@ -70,8 +78,8 @@ while True:
             break
         case 'todos':
             window['todo'].update(value=values['todos'][0])
-        case fs.WINDOW_CLOSED:
-            break
+        # case fs.WINDOW_CLOSED:
+        #     break
 
 window.close()
 
