@@ -14,10 +14,17 @@ st.subheader("This is my first web app")
 st.write("Welcome to my web application.")
 
 
-for item in todos:
-    st.checkbox(item)
+for i, item in enumerate(todos):
+    checkbox = st.checkbox(item, key=item)
+    if checkbox:
+        todos.pop(i)
+        fs.set_todos(todos)
+        del st.session_state[item]
+        st.rerun()
 
 st.text_input(label="",placeholder="Add a todo...", on_change=add_todo, key='new_todo')
+
+
 
 st.session_state
 
